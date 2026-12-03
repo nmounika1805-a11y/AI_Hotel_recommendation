@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8f6">
+    <meta name="description" content="Find a stay that fits your city, budget and travel preferences.">
+    <title>Staywise — Find your kind of stay</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/locales.js" defer></script>
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Staywise home">
+            <span class="brand-mark" aria-hidden="true">s</span>
+            <span>staywise<span class="brand-period">.</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation" data-i18n-aria="mainNavigation">
+            <a href="#discover" data-i18n="discover">Discover</a>
+            <button class="saved-nav" id="saved-toggle" type="button">
+                <span aria-hidden="true">♡</span> <span data-i18n="saved">Saved</span> <span class="saved-count" id="saved-count">0</span>
+            </button>
+            <a href="#my-bookings" data-i18n="myBookings">My bookings</a>
+            <a class="nav-cta" href="#discover"><span data-i18n="findStay">Find a stay</span> <span aria-hidden="true">↗</span></a>
+            <label class="language-control">
+                <span data-i18n="language">Language</span>
+                <select id="language-select" aria-label="Language" data-i18n-aria="language"></select>
+            </label>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="heroEyebrow">A better way to get away</span></p>
+                <h1 data-i18n="heroTitle">Find a stay that feels like you.</h1>
+                <p class="hero-copy" data-i18n="heroCopy">Thoughtful recommendations for wherever the road takes you.</p>
+                <div class="hero-note">
+                    <span class="sparkle" aria-hidden="true">✦</span>
+                    <span data-i18n="heroNote">Personalized picks, without the endless scrolling.</span>
+                </div>
+            </div>
+            <div class="hero-art" role="img" aria-label="A calm, sunlit hotel escape" data-i18n-aria="heroImage">
+                <div class="hero-image"></div>
+                <div class="hero-caption">
+                    <span class="caption-dot"></span>
+                    <span data-i18n="heroCaption">Somewhere worth slowing down</span>
+                </div>
+                <div class="hero-stamp"><span data-i18n="heroStamp">YOUR<br>NEXT<br>CHAPTER</span><span class="stamp-star">✳</span></div>
+            </div>
+            <div class="hero-index" aria-hidden="true">01 / 06</div>
+        </section>
+
+        <section class="search-section" id="discover">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow" data-i18n="tripEyebrow">YOUR TRIP, YOUR WAY</p>
+                    <h2 data-i18n="tripTitle">Where to next?</h2>
+                </div>
+                <p class="section-aside" data-i18n="tripAside">A few little details help us find your perfect place to land.</p>
+            </div>
+
+            <form class="search-panel" id="search-form">
+                <div class="search-field destination-field">
+                    <label for="city" data-i18n="destination">DESTINATION</label>
+                    <div class="input-with-icon">
+                        <span class="field-icon" aria-hidden="true">⌖</span>
+                        <select id="city" name="city">
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Mysuru">Mysuru</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Kochi">Kochi</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Jaipur">Jaipur</option>
+                            <option value="Ooty">Ooty</option>
+                            <option value="Manali">Manali</option>
+                            <option value="Coorg">Coorg</option>
+                            <option value="Mangaluru">Mangaluru</option>
+                            <option value="Visakhapatnam">Visakhapatnam</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="search-divider"></div>
+                <div class="search-field budget-field">
+                    <label for="budget"><span data-i18n="budget">MAXIMUM BUDGET</span> <span data-i18n="perNight">PER NIGHT</span></label>
+                    <div class="input-with-icon">
+                        <span class="field-icon currency-icon" aria-hidden="true">₹</span>
+                        <input id="budget" name="budget" type="number" min="0" step="500"
+                               placeholder="Any budget" data-i18n-placeholder="anyBudget" inputmode="numeric">
+                    </div>
+                </div>
+                <button class="search-button" type="submit">
+                    <span data-i18n="findMyStay">Find my stay</span><span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+            </form>
+
+            <div class="preferences">
+                <span class="preferences-label" data-i18n="extras">THE LITTLE EXTRAS</span>
+                <label class="preference-chip">
+                    <input type="checkbox" name="facility" value="wifi">
+                    <span class="checkmark" aria-hidden="true">✓</span><span data-i18n="wifi">Wi-Fi</span>
+                </label>
+                <label class="preference-chip">
+                    <input type="checkbox" name="facility" value="pool">
+                    <span class="checkmark" aria-hidden="true">✓</span><span data-i18n="pool">Swimming pool</span>
+                </label>
+                <label class="preference-chip">
+                    <input type="checkbox" name="facility" value="breakfast">
+                    <span class="checkmark" aria-hidden="true">✓</span><span data-i18n="breakfast">Free breakfast</span>
+                </label>
+                <label class="preference-chip">
+                    <input type="checkbox" name="facility" value="parking">
+                    <span class="checkmark" aria-hidden="true">✓</span><span data-i18n="parking">Parking</span>
+                </label>
+                <label class="preference-chip safety-preference">
+                    <input type="checkbox" id="women-friendly" name="womenFriendly">
+                    <span class="checkmark" aria-hidden="true">✓</span><span data-i18n="womenFriendly">Women-friendly demo preference</span>
+                </label>
+                <span class="preferences-spacer"></span>
+                <button class="nearby-button" id="nearby-button" type="button">
+                    <span aria-hidden="true">◎</span> <span data-i18n="nearby">Find nearby hotels</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-title">
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow" id="results-eyebrow" data-i18n="defaultResultsEyebrow">A FEW PLACES WE LOVE</p>
+                    <h2 id="results-title" data-i18n="defaultResultsTitle">Made for your kind of trip</h2>
+                </div>
+                <div class="results-tools">
+                    <label class="sort-control" for="sort-order"><span data-i18n="sortBy">Sort by</span>
+                        <select id="sort-order">
+                            <option value="recommended" data-i18n="recommended">Recommended</option>
+                            <option value="price-low" data-i18n="lowestPrice">Lowest price</option>
+                            <option value="rating-high" data-i18n="highestRating">Highest rating</option>
+                        </select>
+                    </label>
+                    <span class="result-count" id="result-count"></span>
+                </div>
+            </div>
+            <p class="dataset-disclaimer" data-i18n="demoDisclaimer">Demonstration data only: hotel names, prices, ratings, contacts, facilities and safety details are illustrative, not verified property information.</p>
+            <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
+            <div class="hotel-grid" id="hotel-grid"></div>
+        </section>
+
+        <section class="safety-section" aria-labelledby="safety-title">
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow" data-i18n="transparency">TRANSPARENCY FIRST</p>
+                    <h2 id="safety-title" data-i18n="safetyTitle">Compare listed safety features</h2>
+                </div>
+                <p class="safety-summary" data-i18n="safetySummary">Select hotels with “Compare safety” on their cards.</p>
+            </div>
+            <p class="safety-disclaimer" data-i18n="safetyDisclaimer">All hotel safety information in this project is illustrative demo data, not independently verified. Confirm details directly with each property. Listed features do not guarantee personal safety.</p>
+            <div class="safety-comparison" id="safety-comparison">
+                <p class="comparison-empty" data-i18n="noHotelsSelected">No hotels selected. You can compare up to three sample listings.</p>
+            </div>
+            <div class="emergency-panel">
+                <div><p class="eyebrow" data-i18n="indiaContacts">INDIA · GENERAL CONTACTS</p><h3 data-i18n="urgentHelp">Need urgent help?</h3></div>
+                <a href="tel:112"><span data-i18n="emergency">Emergency response</span><strong>112</strong></a>
+                <a href="tel:181"><span data-i18n="womenHelpline">Women Helpline</span><strong>181</strong></a>
+                <p data-i18n="emergencyDisclaimer">Emergency numbers and availability can vary. Confirm current local contacts; this demo is not an emergency service.</p>
+            </div>
+        </section>
+
+        <section class="my-bookings-section" id="my-bookings" aria-labelledby="bookings-title">
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow" data-i18n="demoRequests">YOUR DEMO REQUESTS</p>
+                    <h2 id="bookings-title" data-i18n="myBookings">My bookings</h2>
+                </div>
+                <button class="card-action" id="refresh-bookings" type="button" data-i18n="refreshBookings">Refresh bookings</button>
+            </div>
+            <p class="bookings-disclaimer" data-i18n="bookingDisclaimer">Only pre-bookings created during this server session appear here. Demo data resets when the server restarts.</p>
+            <div class="booking-list" id="booking-list" aria-live="polite">
+                <p class="booking-empty" data-i18n="emptyBookings">No demo bookings yet. Choose Pre-book on a hotel to create one.</p>
+            </div>
+        </section>
+
+        <section class="how-section">
+            <div class="how-intro">
+                <p class="eyebrow" data-i18n="morePersonal">A LITTLE MORE PERSONAL</p>
+                <h2 data-i18n="howTitle">Good stays. Better matched.</h2>
+            </div>
+            <div class="how-step"><span>01</span><h3 data-i18n="step1Title">Tell us what matters</h3><p data-i18n="step1Text">Your city, budget and the comforts you can't travel without.</p></div>
+            <div class="how-step"><span>02</span><h3 data-i18n="step2Title">See your best matches</h3><p data-i18n="step2Text">We rank each stay against your preferences and guest rating.</p></div>
+            <div class="how-step"><span>03</span><h3 data-i18n="step3Title">Make it yours</h3><p data-i18n="step3Text">Save a favourite, explore the details or send a pre-booking request.</p></div>
+            <p class="recommendation-note" data-i18n="recommendationNote">Matching scores are produced by simple weighted rules, not a trained machine-learning model.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">s</span><span>staywise<span class="brand-period">.</span></span></a>
+        <p data-i18n="footerText">Made for finding your next favorite place.</p>
+        <span class="footer-note">SAMPLE PROJECT · 2026</span>
+    </footer>
+
+    <dialog class="details-dialog" id="details-dialog" aria-labelledby="details-title">
+        <button class="dialog-close" type="button" aria-label="Close hotel details" data-i18n-aria="closeDetails">×</button>
+        <div id="details-content"></div>
+    </dialog>
+
+    <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+        <button class="dialog-close" type="button" aria-label="Close booking form">×</button>
+        <div class="booking-intro">
+            <p class="eyebrow" data-i18n="oneStep">ONE STEP CLOSER</p>
+            <h2 id="booking-title" data-i18n="requestBooking">Request a pre-booking</h2>
+            <p id="booking-hotel-name"></p>
+            <p class="booking-disclaimer" data-i18n="bookingProjectNotice">Project demonstration only. This does not create a real hotel reservation or take payment.</p>
+        </div>
+        <form id="booking-form" class="booking-form">
+            <input id="booking-hotel-id" name="hotelId" type="hidden">
+            <label><span data-i18n="fullName">Full name</span><input name="guestName" type="text" autocomplete="name" required minlength="2" maxlength="80"></label>
+            <label><span data-i18n="phoneNumber">Phone number</span><input name="phoneNumber" type="tel" autocomplete="tel" required minlength="7" maxlength="20" placeholder="+91 98765 43210"></label>
+            <label><span data-i18n="emailAddress">Email address</span> <span class="optional-label" data-i18n="optional">OPTIONAL</span><input name="email" type="email" autocomplete="email"></label>
+            <div class="date-row">
+                <label><span data-i18n="checkIn">Check-in</span><input name="checkIn" type="date" required></label>
+                <label><span data-i18n="checkOut">Check-out</span><input name="checkOut" type="date" required></label>
+            </div>
+            <label><span data-i18n="guests">Guests</span>
+                <select name="guests">
+                    <option value="1">1 guest</option><option value="2" selected>2 guests</option>
+                    <option value="3">3 guests</option><option value="4">4 guests</option>
+                    <option value="5">5 guests</option><option value="6">6 guests</option>
+                </select>
+            </label>
+            <label><span data-i18n="rooms">Rooms</span>
+                <select name="rooms">
+                    <option value="1" selected>1 room</option><option value="2">2 rooms</option>
+                    <option value="3">3 rooms</option><option value="4">4 rooms</option>
+                    <option value="5">5 rooms</option>
+                </select>
+            </label>
+            <div class="booking-review" id="booking-review" hidden></div>
+            <p class="booking-message" id="booking-message" role="status"></p>
+            <div class="booking-form-actions">
+                <button class="search-button booking-submit" id="review-booking" type="submit"><span data-i18n="reviewEstimate">Review estimate</span><span aria-hidden="true">↗</span></button>
+                <button class="search-button booking-submit" id="confirm-booking" type="button" hidden><span data-i18n="confirmBooking">Confirm demo booking</span><span aria-hidden="true">✓</span></button>
+            </div>
+        </form>
+    </dialog>
+
+    <aside class="chatbot" id="chatbot" aria-label="Rule-based hotel assistant" data-i18n-aria="assistantName">
+        <button class="chatbot-launcher" id="chatbot-launcher" type="button" aria-expanded="false" aria-controls="chatbot-panel">
+            <span aria-hidden="true">✦</span><span class="chatbot-launcher-label" data-i18n="askAssistant">Ask Staywise</span>
+        </button>
+        <section class="chatbot-panel" id="chatbot-panel" aria-label="Staywise hotel assistant" data-i18n-aria="assistantName" hidden>
+            <div class="chatbot-heading">
+                <div><span class="chatbot-avatar" aria-hidden="true">s</span><div><strong data-i18n="assistantName">Staywise assistant</strong><small data-i18n="assistantNote">Rule-based demo · not trained AI</small></div></div>
+                <button id="chatbot-close" type="button" aria-label="Close assistant" data-i18n-aria="closeAssistant">×</button>
+            </div>
+            <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <p class="chat-bubble assistant-bubble" data-i18n="assistantWelcome">Hi! Ask me to find hotels by city, budget or facilities—or ask about booking, cancellation and safety. I use simple rules, not a trained AI model.</p>
+            </div>
+            <form class="chat-form" id="chat-form">
+                <input id="chat-input" name="message" maxlength="500" placeholder="Try “Goa under 10000 with a pool”" data-i18n-placeholder="chatTry" aria-label="Message the hotel assistant" data-i18n-aria="chatAria" required>
+                <button class="chat-voice" id="chat-voice" type="button" aria-label="Start voice input"
+                        aria-pressed="false" title="Use voice input" data-i18n-title="voiceUnavailable" aria-label="Start voice input" data-i18n-aria="voiceAria">🎙</button>
+                <button class="chat-send" type="submit" aria-label="Send message" data-i18n-aria="sendMessage">↗</button>
+            </form>
+            <p class="chat-speech-note" id="chat-speech-note" role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+    </aside>
+</body>
+</html>

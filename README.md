@@ -70,7 +70,7 @@ Browser
   └── /api/...                      JSON API requests
             │
             ▼
-Java HttpServer (loopback, port 8080)
+Java HttpServer (0.0.0.0, PORT; local default 8080)
   ├── HotelRepository               in-memory illustrative hotel listings
   ├── WeightedRecommendationEngine  filtering, match scores, and ranking
   ├── ChatbotService                rule-based query interpretation
@@ -158,26 +158,58 @@ No dependency installation or build-tool setup is required. Internet access is n
 
 ## 11. How to Run the Project
 
-Run these commands in a **Windows PowerShell terminal opened at the project root**:
+From Windows File Explorer, double-click `run.bat`, or run it from PowerShell opened at the project root:
 
 ```powershell
-javac --add-modules jdk.httpserver -d out src\model\*.java src\database\*.java src\service\*.java src\server\*.java
-java --add-modules jdk.httpserver -cp out server.HotelServer
+.\run.bat
 ```
 
-The first command compiles all Java source files into `out\`. The second starts the server. Keep that terminal open while using the app, then visit **http://localhost:8080/** in a browser. The server prints the URL when it starts. Press **Ctrl+C** in that terminal to stop it.
+The batch file changes to the project root, compiles every `.java` file anywhere under `src\` into `out\`, then starts the `server.HotelServer` main class. Keep its window open while using the app, then visit **http://localhost:8080/** in a browser. The server prints the URL when it starts. Press **Ctrl+C** in that window to stop it. A JDK 11 or later with `java` and `javac` on `PATH` is required.
 
-The server listens on IPv4 and IPv6 loopback at port `8080`. If the port is already in use, stop the other local application using it before starting StayWise.
+The server listens on `0.0.0.0` and uses the `PORT` environment variable, defaulting to `8080` for local use. If the port is already in use, stop the other local application using it before starting StayWise.
 
-**`run.bat` availability:** There is no `run.bat` file in the project. Use the commands above.
+The server serves `frontend\index.html` at `/`, `frontend\css\styles.css` at `/css/styles.css`, and the frontend scripts under `/js/`.
 
-## 12. Demo Booking and Cancellation Rules
+## 12. Deploy with Docker on Render
+
+The project includes a multi-stage `Dockerfile`. It compiles all Java sources with Eclipse Temurin JDK 17, then copies the compiled classes and the complete `frontend/` directory into a smaller Java 17 runtime image. Java 17 supports the APIs used by this project, including `HttpServer` from the `jdk.httpserver` module. The server binds to `0.0.0.0` and reads its listening port from `PORT`; when `PORT` is not set, it uses `8080`.
+
+### Test the Docker image locally
+
+From the project root, build and run the image:
+
+```powershell
+docker build -t staywise .
+docker run --rm -p 8080:8080 -e PORT=8080 staywise
+```
+
+Open `http://localhost:8080/`. The page, CSS, and JavaScript are served from the copied `frontend/` folder. Hotel photographs and web fonts use external Unsplash and Google Fonts URLs, so those require network access in the browser.
+
+To verify a non-default port, stop the first container and run:
+
+```powershell
+docker run --rm -p 9090:9090 -e PORT=9090 staywise
+```
+
+Then open `http://localhost:9090/`.
+
+### Deploy to Render
+
+1. Push the project to a Git repository connected to Render.
+2. In Render, create a **New Web Service** and select the repository.
+3. Choose **Docker** as the runtime and set the project root as the Docker build context (the folder containing `Dockerfile`).
+4. Leave the Docker command fields at their defaults; the image's `CMD` starts `server.HotelServer`.
+5. Create the service and open its `onrender.com` URL after deployment succeeds.
+
+Render supplies `PORT` to the container. The app binds to `0.0.0.0` on that port as required for Render web services. [Render web service port binding documentation](https://render.com/docs/web-services)
+
+## 13. Demo Booking and Cancellation Rules
 
 The booking form first requests a quote, then requires a separate confirmation to create an in-memory demo record. The service validates future check-in dates, check-out after check-in (up to 30 nights), guest counts from 1 to 12, and room counts from 1 to 5. The number of guests must be at least the number of rooms.
 
 The default cancellation policy in `BookingService` is no demo cancellation charge at least 7 days before check-in and 20% of the estimated total for later eligible cancellations. The server can preview the policy and update the booking status to `CANCELLED`; it does not create a real reservation, charge, or refund. Bookings disappear when the server process restarts.
 
-## 13. API Endpoints
+## 14. API Endpoints
 
 The frontend uses these local endpoints:
 

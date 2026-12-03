@@ -33,7 +33,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class HotelServer {
-    private static final int PORT = 8080;
+    private static final int DEFAULT_PORT = 8080;
     private static final int MAX_REQUEST_BYTES = 16_384;
 
     private final HotelRepository hotelRepository = new HotelRepository();
@@ -44,46 +44,54 @@ public class HotelServer {
     private final Path frontendRoot = Paths.get("frontend").toAbsolutePath().normalize();
 
     public static void main(String[] args) throws IOException {
-        new HotelServer().start();
+        new HotelServer().start(readPort());
     }
 
-    private void start() throws IOException {
-        List<HttpServer> servers = new ArrayList<>();
-        ExecutorService executor = Executors.newFixedThreadPool(8);
+    private static int readPort() throws IOException {
+        String configuredPort = System.getenv("PORT");
+        if (configuredPort == null || configuredPort.trim().isEmpty()) {
+            return DEFAULT_PORT;
+        }
         try {
-            servers.add(createServer("127.0.0.1", executor));
-            servers.add(createServer("::1", executor));
-        } catch (IOException exception) {
-            for (HttpServer server : servers) {
-                server.stop(0);
+            int port = Integer.parseInt(configuredPort.trim());
+            if (port < 1 || port > 65535) {
+                throw new NumberFormatException("Port is outside the valid range.");
             }
+            return port;
+        } catch (NumberFormatException exception) {
+            throw new IOException("PORT must be a whole number from 1 to 65535.", exception);
+        }
+    }
+
+    private void start(int port) throws IOException {
+        ExecutorService executor = Executors.newFixedThreadPool(8);
+        HttpServer server;
+        try {
+            server = createServer(port, executor);
+            server.start();
+        } catch (IOException exception) {
             executor.shutdownNow();
             if (exception instanceof BindException) {
-                throw new IOException("Could not start the hotel server on port " + PORT
+                throw new IOException("Could not start the hotel server on port " + port
                         + ". The port may already be in use; stop the other server or free port "
-                        + PORT + " and try again.", exception);
+                        + port + " and try again.", exception);
             }
-            throw new IOException("Could not start the hotel server on port " + PORT + ".",
+            throw new IOException("Could not start the hotel server on port " + port + ".",
                     exception);
         }
 
-        for (HttpServer server : servers) {
-            server.start();
-        }
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            for (HttpServer server : servers) {
-                server.stop(0);
-            }
+            server.stop(0);
             executor.shutdownNow();
         }));
-        System.out.println("AI-Based Hotel Recommendation System is running at http://localhost:"
-                + PORT + "/");
+        System.out.println("AI-Based Hotel Recommendation System is listening on 0.0.0.0:"
+                + port + ". Local URL: http://localhost:" + port + "/");
         System.out.println("Rule-based recommendations use location, budget, facilities, and rating.");
         System.out.println("Sample hotels and pre-bookings are stored in memory and reset on restart.");
     }
 
-    private HttpServer createServer(String address, ExecutorService executor) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress(address, PORT), 0);
+    private HttpServer createServer(int port, ExecutorService executor) throws IOException {
+        HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
         server.createContext("/", this::handleRequest);
         server.setExecutor(executor);
         return server;
